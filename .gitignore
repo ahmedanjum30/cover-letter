@@ -1,0 +1,5 @@
+stats/dashboard-password.txt
+*.db
+*.env
+screenshots/
+__pycache__/

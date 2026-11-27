@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Ahmad Bin Anjum · Full-Stack Engineer</title>
+<meta name="description" content="Full-stack engineer: Ruby on Rails and payment integrations (Stripe, Shopify, Recharge), Next.js, NestJS, headless Shopify. Cut AWS costs 86%. Open to remote roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ui-ux-pro-max: Brutalism (variance 9, motion 9), reference palette: trust blue + orange CTA,
+   Plus Jakarta Sans, visible borders, hard shadows, asymmetric grid. All motion off under reduced-motion. */
+:root{
+  --primary:#2563EB; --accent:#EA580C; --bg:#F8FAFC; --card:#FFFFFF; --muted:#E9EFF8;
+  --mfg:#475569; --k:#0b0b0b; --green:#15803D; --yellow:#FACC15;
+  --b:3px solid var(--k); --sh:6px 6px 0 var(--k);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--k);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* moving blueprint grid */
+body::before{content:"";position:fixed;inset:-40px;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(#0b0b0b0d 1px,transparent 1px),linear-gradient(90deg,#0b0b0b0d 1px,transparent 1px);
+  background-size:40px 40px;animation:grid 12s linear infinite}
+@keyframes grid{to{transform:translate(40px,40px)}}
+
+/* preloader */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+#loader .p{position:absolute;left:0;right:0;height:50.5%;background:var(--k);transition:transform .9s var(--ease)}
+#loader .p.t{top:0}#loader .p.b{bottom:0;background:var(--primary)}
+#loader .n{position:relative;z-index:2;font:800 clamp(64px,14vw,180px)/1 "Plus Jakarta Sans";color:#fff;font-variant-numeric:tabular-nums;transition:opacity .3s}
+body.ready #loader .p.t{transform:translateY(-101%)} body.ready #loader .p.b{transform:translateY(101%)} body.ready #loader .n{opacity:0}
+
+/* scroll progress + cursor */
+#progress{position:fixed;top:0;left:0;height:6px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60;border-bottom:2px solid var(--k)}
+#cursor{position:fixed;top:0;left:0;width:22px;height:22px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:90;
+  transform:translate(-50%,-50%);transition:width .2s var(--ease),height .2s var(--ease)}
+#cursor.big{width:64px;height:64px}
+@media (hover:none){#cursor{display:none}}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:var(--b)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font:800 20px "Plus Jakarta Sans";padding:6px 12px;background:var(--primary);color:#fff;border:var(--b);box-shadow:3px 3px 0 var(--k);text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:6px}
+nav .links a{font-weight:700;text-decoration:none;padding:8px 12px;border:2px solid transparent;transition:border-color .15s,background-color .15s}
+nav .links a:hover{border-color:var(--k);background:var(--muted)}
+@media (max-width:720px){nav .links{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:var(--b);background:var(--card);
+  font:800 16px "Plus Jakarta Sans";text-decoration:none;box-shadow:5px 5px 0 var(--k);cursor:pointer;
+  transition:transform .15s,box-shadow .15s,background-color .15s;will-change:transform}
+.btn:hover{box-shadow:8px 8px 0 var(--k)}
+.btn:active{box-shadow:1px 1px 0 var(--k)}
+.btn.cta{background:var(--accent);color:#000}
+.btn.blue{background:var(--primary);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 13px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;
+  border:2px solid var(--k);padding:6px 10px;background:var(--yellow);box-shadow:3px 3px 0 var(--k)}
+.dot{width:10px;height:10px;background:var(--green);border:2px solid var(--k);animation:pulse 1.2s steps(2) infinite}
+@keyframes pulse{50%{background:#fff}}
+h1{font:800 clamp(44px,8vw,104px)/.92 "Plus Jakarta Sans";letter-spacing:-.035em;margin:22px 0 18px;perspective:600px}
+h1 .ch{display:inline-block;transform-origin:50% 100%}
+h1 .ln{display:block;white-space:nowrap}
+h1 .hl{color:var(--primary)}
+.glitch:hover .ch{animation:jit .25s steps(2) 2}
+@keyframes jit{25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px);color:var(--accent)}75%{transform:translate(-1px,-3px)}}
+.role{font:700 clamp(18px,2.4vw,24px) "Plus Jakarta Sans";min-height:1.6em}
+.role .typed{background:var(--k);color:#fff;padding:2px 8px}
+.role .caret{display:inline-block;width:12px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:56ch;color:#1e293b;font-size:18px;margin:16px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:16px}
+
+/* hero card */
+.idcard{border:var(--b);background:var(--card);box-shadow:10px 10px 0 var(--k);position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}
+.idcard .bar{background:var(--k);color:#fff;font:700 13px "JetBrains Mono";padding:10px 14px;display:flex;justify-content:space-between}
+.idcard .bar i{display:inline-flex;gap:6px}.idcard .bar i b{width:12px;height:12px;border:2px solid #fff;display:block}
+.idcard .bar i b:nth-child(1){background:var(--accent)}.idcard .bar i b:nth-child(2){background:var(--yellow)}.idcard .bar i b:nth-child(3){background:var(--green)}
+.idcard pre{font:500 14px/1.7 "JetBrains Mono";padding:18px;white-space:pre-wrap}
+.k{color:var(--primary);font-weight:700}.s{color:var(--green)}.c{color:var(--mfg)}
+.stamp{position:absolute;right:-18px;bottom:-26px;width:116px;height:116px;border-radius:50%;background:var(--accent);border:var(--b);
+  display:grid;place-items:center;box-shadow:4px 4px 0 var(--k)}
+.stamp svg{width:100%;height:100%;animation:spin 14s linear infinite}
+.stamp text{font:800 11.5px "Plus Jakarta Sans";letter-spacing:.18em;fill:#000}
+.stamp::after{content:"";position:absolute;width:24px;height:24px;background:var(--k);transform:rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{border-top:var(--b);border-bottom:var(--b);background:var(--k);color:#fff;overflow:hidden;margin:40px 0 0;transform:rotate(-1.4deg) scale(1.02)}
+.marquee.b{background:var(--primary);transform:rotate(1.2deg) scale(1.02);margin-top:-6px}
+.track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee.b .track{animation-direction:reverse;animation-duration:32s}
+.track span{font:800 22px "Plus Jakarta Sans";padding:14px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.track span::after{content:"";width:14px;height:14px;background:var(--accent);border:2px solid #fff;transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:88px 0;scroll-margin-top:40px}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.sh .num{font:700 14px "JetBrains Mono";border:2px solid var(--k);padding:4px 8px;background:var(--muted)}
+.sh h2{font:800 clamp(32px,5vw,56px)/1 "Plus Jakarta Sans";letter-spacing:-.03em;text-transform:uppercase}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.stats{grid-template-columns:1fr}}
+.stat{border:var(--b);background:var(--card);box-shadow:var(--sh);padding:22px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.stat:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:10px 10px 0 var(--k)}
+.stat .v{font:800 64px/1 "Plus Jakarta Sans";font-variant-numeric:tabular-nums;color:var(--primary)}
+.stat:nth-child(2) .v{color:var(--accent)}.stat:nth-child(4) .v{color:var(--green)}
+.stat .v .unit{display:inline;font-size:22px;font-weight:800;margin:0 0 0 2px;color:inherit}
+.stat p{font-weight:700;margin-top:10px}.stat small{display:block;color:var(--mfg);font-weight:600;font-size:14px;margin-top:4px}
+.meter{height:14px;border:2px solid var(--k);margin-top:14px;background:#fff}
+.meter b{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s var(--ease) .3s}
+.stat.in .meter b{transform:scaleX(var(--to))}
+
+/* experience timeline */
+.tl{position:relative;padding-left:46px}
+.tl .rail{position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--muted);border:2px solid var(--k)}
+.tl .rail b{position:absolute;inset:0;background:var(--primary);transform-origin:50% 0;transform:scaleY(0)}
+.job{position:relative;border:var(--b);background:var(--card);box-shadow:var(--sh);padding:24px;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-44px;top:26px;width:22px;height:22px;background:var(--accent);border:var(--b);transform:rotate(45deg)}
+.job header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.job h3{font:800 24px "Plus Jakarta Sans"}.job h3 span{color:var(--primary)}
+.job time{font:700 13px "JetBrains Mono";border:2px solid var(--k);padding:3px 8px;background:var(--yellow)}
+.job ul{margin:14px 0 0 20px}.job li{margin:6px 0}.job li b{background:linear-gradient(transparent 60%,#FACC15aa 60%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:700 13px "JetBrains Mono";border:2px solid var(--k);padding:3px 9px;background:var(--muted);white-space:nowrap;transition:background-color .15s,transform .15s}
+.chip:hover{background:var(--k);color:#fff;transform:translateY(-2px)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:860px){.projects{grid-template-columns:1fr}}
+.proj{border:var(--b);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;transition:box-shadow .2s var(--ease)}
+.proj:hover{box-shadow:10px 10px 0 var(--k)}
+.proj .top{border-bottom:var(--b);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.proj .top.blue{background:var(--primary);color:#fff}.proj .top.org{background:var(--accent)}.proj .top.dark{background:var(--k);color:#fff}
+.proj h3{font:800 24px "Plus Jakarta Sans";letter-spacing:-.02em;white-space:nowrap}
+.proj .kind{font:700 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:.06em;border:2px solid currentColor;padding:3px 7px;white-space:nowrap}
+.proj .body{padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:12px}
+.proj .pitch{font:700 18px/1.35 "Plus Jakarta Sans"}
+.proj ul{margin-left:18px;color:#1e293b}.proj li{margin:4px 0}
+.proj .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.proj .links .btn{min-height:44px;padding:0 14px;font-size:14px;box-shadow:3px 3px 0 var(--k)}
+.proj .links .btn:hover{box-shadow:5px 5px 0 var(--k)}
+.proj.wide{grid-column:1/-1}
+.shot{border-bottom:var(--b);aspect-ratio:16/9;overflow:hidden;background:var(--k)}
+.proj.wide .shot{aspect-ratio:16/5}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s var(--ease)}
+.proj:hover .shot img{transform:scale(1.05)}
+.cmd{font:600 12.5px "JetBrains Mono";background:var(--muted);border:2px solid var(--k);padding:1px 6px;display:inline-block;margin-top:4px;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.tab{min-height:48px;padding:0 20px;border:var(--b);background:var(--card);font:800 16px "Plus Jakarta Sans";cursor:pointer;
+  box-shadow:4px 4px 0 var(--k);transition:transform .15s,box-shadow .15s,background-color .15s}
+.tab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k)}
+.tab[aria-selected="true"]{background:var(--k);color:#fff;transform:translate(2px,2px);box-shadow:2px 2px 0 var(--accent)}
+.tabnote{font-weight:600;color:#1e293b;margin:0 0 20px;max-width:70ch;border-left:5px solid var(--accent);padding:4px 0 4px 12px}
+.tabpanel[hidden]{display:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 12px "JetBrains Mono";background:var(--yellow);border:2px solid var(--k);padding:3px 8px;width:fit-content}
+
+/* skills bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cell{border:var(--b);background:var(--card);box-shadow:var(--sh);padding:22px;grid-column:span 2;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.cell:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--k)}
+.cell.w3{grid-column:span 3}.cell.dark{background:var(--k);color:#fff}.cell.blue{background:var(--primary);color:#fff}.cell.org{background:var(--accent)}
+.cell h3{font:800 14px "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.cell p{font:700 20px/1.35 "Plus Jakarta Sans"}
+@media (max-width:900px){.cell,.cell.w3{grid-column:span 3}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.cell,.cell.w3{grid-column:auto}}
+
+/* contact */
+.contact{border:var(--b);background:var(--primary);color:#fff;box-shadow:12px 12px 0 var(--k);padding:clamp(28px,6vw,64px);position:relative;overflow:hidden}
+.contact h2{font:800 clamp(36px,7vw,84px)/.95 "Plus Jakarta Sans";letter-spacing:-.03em;text-transform:uppercase}
+.contact p{font-size:19px;max-width:52ch;margin:18px 0 28px}
+.contact .actions .btn{color:var(--k)}
+.contact .sq{position:absolute;border:var(--b);background:var(--yellow);width:90px;height:90px;right:6%;top:12%;animation:float 6s ease-in-out infinite}
+.contact .sq.o{background:var(--accent);width:56px;height:56px;right:18%;top:58%;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-18px) rotate(12deg)}}
+footer{border-top:var(--b);padding:24px 0;font-weight:700;margin-top:88px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* scroll reveal: wipe in from a hard edge */
+/* (no clip-path on the hidden state: Chrome's IntersectionObserver treats a fully clipped
+   target as not intersecting, so it would never reveal) */
+.rv{opacity:0;transform:translateY(48px) scale(.97);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* no-JS: everything visible, nothing moves */
+.nojs .rv{opacity:1;transform:none}
+.nojs #loader{display:none}
+/* the visitor's own "Animations: off" choice (footer button), not the OS setting */
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.still .rv{opacity:1;transform:none}
+.still #loader,.still #cursor{display:none}
+.still .meter b{transform:scaleX(var(--to))}.still .tl .rail b{transform:none}
+.motion-toggle{font:700 13px "JetBrains Mono";border:2px solid var(--k);background:var(--card);padding:6px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--k)}
+.motion-toggle:hover{background:var(--yellow)}
+</style>
+</head>
+<body class="nojs">
+<script>document.body.classList.remove("nojs")</script>
+
+<div id="loader" aria-hidden="true"><div class="p t"></div><div class="p b"></div><div class="n">0</div></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">A.B.A</a>
+  <div class="links"><a href="#impact">Impact</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div>
+  <a class="btn cta mag" href="cv.pdf" download>Download CV</a>
+</div></nav>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="tag"><i class="dot"></i>Open to remote roles</span>
+    <h1 class="glitch" aria-label="M. Ahmad Bin Anjum"><span class="ln split">M. Ahmad</span><span class="ln split hl">Bin Anjum</span></h1>
+    <p class="role">Full-stack engineer, <span class="typed" aria-live="polite">React / Next.js</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="lede">Ruby on Rails is my longest-running stack, and I've built a lot of payment and subscription integrations with it: Stripe, Shopify, Recharge and Depositfix. Today I build a headless Shopify platform on Next.js and Rails. Before that, an LLM-powered startup that was acquired by a Fortune-listed company.</p>
+    <div class="actions">
+      <a class="btn cta mag" href="cv.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download CV</a>
+      <a class="btn blue mag" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="idcard rv tilt" aria-label="Profile summary">
+    <div class="bar"><span>ahmad.json</span><i><b></b><b></b><b></b></i></div>
+<pre><span class="c">// whoami</span>
+{
+  <span class="k">"role"</span>: <span class="s">"Full-Stack Engineer"</span>,
+  <span class="k">"experience"</span>: <span class="s">"4+ years"</span>,
+  <span class="k">"now"</span>: <span class="s">"Devsinc · headless Shopify"</span>,
+  <span class="k">"core"</span>: [<span class="s">"Ruby on Rails"</span>, <span class="s">"Next.js"</span>, <span class="s">"NestJS"</span>],
+  <span class="k">"based"</span>: <span class="s">"Multan, PK · UTC+5"</span>,
+  <span class="k">"remote"</span>: <span class="k">true</span>
+}</pre>
+    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circ" textLength="230" lengthAdjust="spacingAndGlyphs">AVAILABLE · AVAILABLE · AVAILABLE ·</textPath></text></svg></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq1"></div></div>
+<div class="marquee b" aria-hidden="true"><div class="track" id="mq2"></div></div>
+
+<section id="impact"><div class="wrap">
+  <div class="sh rv"><span class="num">01</span><h2>Impact</h2></div>
+  <div class="stats">
+    <div class="stat rv"><div class="v">$<span class="count" data-to="51">0</span>k<small class="unit">/yr</small></div><p>Saved on AWS</p><small>Bill cut 86%: ~$5,000 → ~$700 a month</small><div class="meter"><b style="--to:.86"></b></div></div>
+    <div class="stat rv"><div class="v"><span class="count" data-to="5">0</span></div><p>Products shipped solo</p><small>Including a live SaaS and an app on the Microsoft Store</small><div class="meter"><b style="--to:1"></b></div></div>
+    <div class="stat rv"><div class="v"><span class="count" data-to="4">0</span></div><p>Platforms shipped to</p><small>Windows, macOS, Android, Linux</small><div class="meter"><b style="--to:1"></b></div></div>
+    <div class="stat rv"><div class="v"><span class="count" data-to="4">0</span></div><p>Payment providers integrated</p><small>Stripe, Shopify, Recharge, Depositfix</small><div class="meter"><b style="--to:1"></b></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sh rv"><span class="num">02</span><h2>Work</h2></div>
+  <div class="tl"><div class="rail" aria-hidden="true"><b id="rail"></b></div>
+    <article class="job rv tilt">
+      <header><h3>Full-Stack Engineer <span>@ Devsinc</span></h3><time>2022 to now</time></header>
+      <ul>
+        <li>Core engineer on <b>Project Forever</b>: a headless Shopify storefront in Next.js and React on a Ruby on Rails back-end.</li>
+        <li>Re-architected the AWS infrastructure in 2026, <b>cutting the monthly bill by 86%</b>.</li>
+        <li>Built the <b>payment layer in Ruby on Rails</b>: 4 payment and subscription providers (Stripe, Shopify, Recharge, Depositfix), including subscription transfers between them.</li>
+        <li>Also: a multi-tenant Rails SaaS (MarketForms) and one back-end serving 4 healthcare apps (Invemo-Pulse).</li>
+      </ul>
+      <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">Stripe</span><span class="chip">Recharge</span><span class="chip">Next.js</span><span class="chip">Shopify Storefront API</span><span class="chip">AWS</span><span class="chip">Docker</span></div>
+    </article>
+    <article class="job rv tilt">
+      <header><h3>Full-Stack Engineer <span>@ Ai-Synapse</span></h3><time>2024</time></header>
+      <ul>
+        <li>Built the NestJS and Next.js platform for an <b>AI sales-outreach product</b>, plus AI resume and candidate tools.</li>
+        <li>Integrated <b>OpenAI and Anthropic</b> APIs, designed the prompts, and sent email through users' Gmail and Outlook via OAuth.</li>
+        <li>Took it from concept to production through the startup's <b>acquisition by a Fortune-listed company</b>.</li>
+      </ul>
+      <div class="chips"><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">LLM APIs</span><span class="chip">MongoDB</span><span class="chip">OAuth</span></div>
+    </article>
+    <article class="job rv tilt">
+      <header><h3>Freelance Full-Stack Developer</h3><time>2020 to 2022</time></header>
+      <ul><li>Delivered web projects end to end, from requirements to deployment, with a <b>4.9★ client rating</b>.</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="sh rv"><span class="num">03</span><h2>Projects</h2></div>
+  <div class="tabs" role="tablist" aria-label="Projects">
+    <button class="tab" role="tab" id="tab-company" aria-controls="panel-company" aria-selected="true">Company &amp; client work</button>
+    <button class="tab" role="tab" id="tab-personal" aria-controls="panel-personal" aria-selected="false" tabindex="-1">Personal projects</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="panel-company" aria-labelledby="tab-company">
+  <p class="tabnote">My day-to-day work: products built for companies and their clients. It's under NDA, so there are no screenshots or links here. Happy to walk through any of it in an interview.</p>
+  <div class="projects">
+    <article class="proj rv tilt">
+      <div class="top blue"><h3>Project Forever</h3><span class="kind">Devsinc · 2022 – now</span></div>
+      <div class="body">
+        <p class="pitch">A headless Shopify e-commerce platform.</p>
+        <ul>
+          <li>Next.js and React storefront on the Shopify Storefront API, backed by a Ruby on Rails application.</li>
+          <li>Integrated Stripe, Shopify, Recharge and Depositfix, including subscription transfers between them.</li>
+          <li>Re-architected the AWS setup, cutting the monthly bill from ~$5,000 to ~$700.</li>
+          <li>Docker deployments on AWS and HubSpot CRM integration.</li>
+        </ul>
+        <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Shopify</span><span class="chip">Stripe</span><span class="chip">AWS</span></div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top org"><h3>Ai-Synapse</h3><span class="kind">US startup · 2024 · remote</span></div>
+      <div class="body">
+        <p class="pitch">An AI sales-outreach platform.</p>
+        <ul>
+          <li>Built the NestJS and Next.js platform that writes personalized outreach emails, plus AI resume and candidate tools.</li>
+          <li>Integrated OpenAI and Anthropic APIs and designed the prompts behind the generated content.</li>
+          <li>Sent email from users' own Gmail and Outlook accounts via OAuth, with MongoDB schemas I designed.</li>
+        </ul>
+        <div class="chips"><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">LLM APIs</span><span class="chip">MongoDB</span><span class="chip">OAuth</span></div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top dark"><h3>MarketForms</h3><span class="kind">Devsinc · back-end lead</span></div>
+      <div class="body">
+        <p class="pitch">A multi-tenant SaaS platform.</p>
+        <ul>
+          <li>Primary back-end engineer: architected and built the core features in Ruby on Rails.</li>
+          <li>Multi-tenant architecture serving several clients, each with isolated data.</li>
+          <li>Worked with front-end developers and stakeholders to ship features end to end.</li>
+        </ul>
+        <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">Multi-tenancy</span><span class="chip">SaaS</span></div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top blue"><h3>Invemo-Pulse</h3><span class="kind">Devsinc · healthcare</span></div>
+      <div class="body">
+        <p class="pitch">A healthcare platform with four apps.</p>
+        <ul>
+          <li>Built one secure back-end and API serving four separate front-end applications.</li>
+          <li>Designed the endpoints and data models shared across web and mobile clients.</li>
+          <li>Built for security and compliance with healthcare industry standards.</li>
+        </ul>
+        <div class="chips"><span class="chip">API design</span><span class="chip">Back-end</span><span class="chip">Healthcare</span></div>
+      </div>
+    </article>
+  </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="panel-personal" aria-labelledby="tab-personal" hidden>
+  <p class="tabnote">Built and shipped on my own time, alongside my full-time job.</p>
+  <div class="projects">
+    <article class="proj rv tilt">
+      <div class="top blue"><h3>PlayFlight</h3><span class="kind">SaaS · live</span></div>
+      <div class="shot"><img src="img/playflight.jpg" alt="PlayFlight dashboard: an agency's client apps, the latest build, testers who installed it and feedback" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="pitch">TestFlight for Android.</p>
+        <ul>
+          <li>Upload an APK once and share each build with the right clients and QA.</li>
+          <li>See who installed which build, and get feedback tied to that exact build.</li>
+          <li>Built for agencies managing several client apps.</li>
+        </ul>
+        <div class="links"><a class="btn cta mag" href="https://129-80-216-14.sslip.io/?app=playflight" target="_blank" rel="noopener">Open PlayFlight</a></div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top org"><h3>B-Downloader</h3><span class="kind">Rust · Windows &amp; macOS</span></div>
+      <div class="shot"><img src="img/b-downloader.jpg" alt="B-Downloader window with downloads in progress over parallel connections" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="pitch">A fast download manager.</p>
+        <ul>
+          <li>Splits each file across parallel connections; pause and resume survive restarts.</li>
+          <li>Browser extension for Chrome, Edge, Firefox and more.</li>
+          <li>Video and HLS streams, YouTube up to 4K, and torrents.</li>
+          <li>Also on macOS (Apple Silicon) via Homebrew: <code class="cmd">brew install --cask ahmedanjum30/tap/b-downloader</code></li>
+        </ul>
+        <div class="links">
+          <a class="btn mag" href="https://github.com/ahmedanjum30/B-Downloader" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn mag" href="https://ahmedanjum30.github.io/B-Downloader/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top dark"><h3>B-Rar</h3><span class="kind">Rust · Windows &amp; macOS</span></div>
+      <div class="shot"><img src="img/b-rar.jpg" alt="B-Rar extracting a 9.6 GB archive at 1.2 GB/s" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <span class="badge">On the Microsoft Store</span>
+        <p class="pitch">An archive extractor that uses every core.</p>
+        <ul>
+          <li>Opens ZIP, RAR, 7z and tar, extracting in parallel on all CPU cores.</li>
+          <li>Its own RAR5, Deflate and 7z decoders, written from scratch.</li>
+          <li>Windows right-click menu, like WinRAR; makes AES-256 ZIPs.</li>
+          <li>Also on macOS (Apple Silicon) via Homebrew: <code class="cmd">brew install --cask ahmedanjum30/tap/b-rar</code></li>
+        </ul>
+        <div class="links">
+          <a class="btn mag" href="https://github.com/ahmedanjum30/B-Rar" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn mag" href="https://apps.microsoft.com/detail/9MZKQXC7PFCH" target="_blank" rel="noopener">Microsoft Store</a>
+          <a class="btn mag" href="https://ahmedanjum30.github.io/B-Rar/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj rv tilt">
+      <div class="top blue"><h3>rust-dispatch-proxy</h3><span class="kind">Rust · Windows &amp; Linux</span></div>
+      <div class="shot"><img src="img/rust-dispatch-proxy.jpg" alt="rust-dispatch-proxy Windows app: Ethernet, Wi-Fi and a USB phone combined into 246 Mbit/s" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="pitch">Combine several internet connections into one.</p>
+        <ul>
+          <li>Load-balances outgoing connections across every adapter: Ethernet, Wi-Fi, a tethered phone.</li>
+          <li>SOCKS5 and HTTP proxy on one port, plus an optional system-wide mode.</li>
+          <li>Weighted balancing, automatic failover and a live status page.</li>
+          <li>Windows app with one-click Start/Stop, plus a command-line version for Linux.</li>
+        </ul>
+        <div class="links">
+          <a class="btn mag" href="https://github.com/ahmedanjum30/rust-dispatch-proxy" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn mag" href="https://ahmedanjum30.github.io/rust-dispatch-proxy/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </article>
+    <article class="proj wide rv tilt">
+      <div class="top org"><h3>B-Anime</h3><span class="kind">Rust · Tauri 2 · Windows &amp; Android</span></div>
+      <div class="shot"><img src="img/b-anime.jpg" alt="B-Anime home screen with shows up next and the AniList-synced library" loading="lazy" decoding="async"></div>
+      <div class="body">
+        <p class="pitch">A fast media library with AniList sync, for Windows and Android.</p>
+        <ul>
+          <li>Scans local folders and matches files to AniList, even with messy release names, season folders and absolute numbering.</li>
+          <li>Syncs lists and watch progress automatically; plays in a built-in player, MPV or VLC.</li>
+          <li>Rust back-end (tokio, SQLite) in a Tauri 2 shell with a SolidJS UI: starts instantly and stays light with thousands of shows.</li>
+          <li>One codebase ships both a Windows installer and an Android app.</li>
+        </ul>
+        <div class="links"><a class="btn mag" href="https://github.com/ahmedanjum30/B-Anime" target="_blank" rel="noopener">GitHub</a><a class="btn mag" href="https://github.com/ahmedanjum30/B-Anime/releases/latest" target="_blank" rel="noopener">Download</a><a class="btn mag" href="https://ahmedanjum30.github.io/B-Anime/" target="_blank" rel="noopener">Website</a></div>
+      </div>
+    </article>
+  </div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <div class="sh rv"><span class="num">04</span><h2>Stack</h2></div>
+  <div class="bento">
+    <div class="cell w3 dark rv tilt"><h3>Main stack: Ruby on Rails</h3><p>Ruby · Rails · Sidekiq · Redis · RSpec · multi-tenant SaaS</p></div>
+    <div class="cell w3 blue rv tilt"><h3>Payment integrations</h3><p>Stripe · Shopify · Recharge · Depositfix · subscription transfers</p></div>
+    <div class="cell w3 rv tilt"><h3>Also back-end</h3><p>Node.js · NestJS · REST · GraphQL</p></div>
+    <div class="cell w3 rv tilt"><h3>Front-end</h3><p>Next.js · React · TypeScript · Vue · Tailwind</p></div>
+    <div class="cell rv tilt"><h3>Commerce</h3><p>Headless Shopify · Storefront API</p></div>
+    <div class="cell rv tilt"><h3>AI</h3><p>OpenAI · Anthropic · Prompt design</p></div>
+    <div class="cell org rv tilt"><h3>Cloud</h3><p>AWS · GCP · Firebase · Docker · CI/CD</p></div>
+    <div class="cell w3 rv tilt"><h3>Data</h3><p>PostgreSQL · MySQL · MongoDB</p></div>
+    <div class="cell w3 rv tilt"><h3>Testing &amp; CI</h3><p>RSpec · Jest · GitHub Actions</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact rv">
+    <i class="sq" aria-hidden="true"></i><i class="sq o" aria-hidden="true"></i>
+    <h2>Let's build<br>something.</h2>
+    <p>Open to remote full-stack and back-end roles, plus on-site in Multan or Lahore. I usually reply within a day.</p>
+    <div class="actions">
+      <a class="btn cta mag" href="mailto:ahmedanjum30@gmail.com">ahmedanjum30@gmail.com</a>
+      <a class="btn mag" href="https://www.linkedin.com/in/ahmadanjum-dev/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn mag" href="https://github.com/ahmedanjum30" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 M. Ahmad Bin Anjum</span><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Animations: on</button><span class="mono">Multan, Pakistan · UTC+5</span></div></footer>
+
+<script>
+(() => {
+  let reduce = false;
+  try { reduce = localStorage.getItem("animations") === "off"; } catch (_) {}
+  const toggle = document.getElementById("motion-toggle");
+  toggle.textContent = reduce ? "Animations: off" : "Animations: on";
+  toggle.setAttribute("aria-pressed", String(reduce));
+  toggle.addEventListener("click", () => {
+    try { localStorage.setItem("animations", reduce ? "on" : "off"); } catch (_) {}
+    location.reload();
+  });
+  if (reduce) document.body.classList.add("still");
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // cookie-free visit + click stats (see stats/stats_server.py)
+  // Owner opt-out: open the page with #ignore-me once (undo with #count-me); the hash never reaches the server.
+  let ignored = false;
+  try {
+    if (location.hash === "#ignore-me") localStorage.setItem("stats-ignore", "1");
+    if (location.hash === "#count-me") localStorage.removeItem("stats-ignore");
+    ignored = localStorage.getItem("stats-ignore") === "1";
+    if (location.hash === "#ignore-me" || location.hash === "#count-me") {
+      const note = document.createElement("div");
+      note.textContent = ignored ? "Your visits on this browser are no longer counted." : "Your visits on this browser are counted again.";
+      note.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;background:#0b0b0b;color:#fff;" +
+        "font:700 14px 'Plus Jakarta Sans',sans-serif;padding:12px 16px;border:3px solid #0b0b0b;box-shadow:5px 5px 0 #EA580C";
+      document.body.appendChild(note);
+      setTimeout(() => note.remove(), 4000);
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  } catch (_) {}
+  const pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);  // ties this visit's events together
+  const hit = (d) => {
+    if (ignored) return;
+    try {
+      const body = JSON.stringify(Object.assign({
+        p: location.pathname, r: document.referrer, w: innerWidth, pv,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+      }, d));
+      // same server when hosted there; otherwise (e.g. GitHub Pages) send to it cross-site as plain text (no CORS preflight)
+      const url = location.hostname === "157-151-172-215.sslip.io" ? "/hit" : "https://157-151-172-215.sslip.io/hit";
+      navigator.sendBeacon ? navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }))
+                           : fetch(url, { method: "POST", body, keepalive: true, mode: "no-cors" });
+    } catch (_) {}
+  };
+  hit({ t: "view" });
+
+  // project tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const select = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => {
+      if (t.getAttribute("aria-selected") !== "true") hit({ t: "click", label: "Tab: " + t.textContent.trim() });
+      select(t);
+    });
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // which sections were actually seen (each once per visit)
+  const seenSections = new Set();
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || seenSections.has(e.target.id)) return;
+    seenSections.add(e.target.id);
+    hit({ t: "section", label: e.target.id });
+  }), { threshold: 0.25 });
+  ["impact", "work", "projects", "stack", "contact"].forEach(id => { const el = document.getElementById(id); if (el) sio.observe(el); });
+
+  // time on page: only while the tab is visible; reported whenever the visitor leaves or switches away
+  let activeMs = 0, since = document.visibilityState === "visible" ? performance.now() : null;
+  const report = () => {
+    if (since !== null) { activeMs += performance.now() - since; since = null; }
+    if (activeMs > 500) hit({ t: "leave", ms: Math.round(activeMs) });
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") report();
+    else since = performance.now();
+  });
+  addEventListener("pagehide", report);
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.getAttribute("href").startsWith("#")) return;
+    const card = a.closest(".proj");
+    const label = (card ? card.querySelector("h3").textContent + ": " : "") + a.textContent.trim().replace(/\s+/g, " ");
+    hit({ t: "click", label: a.hasAttribute("download") ? "Download CV" : label.slice(0, 60), url: a.href });
+  });
+
+  // marquees (duplicated once so the -50% loop is seamless)
+  const fill = (id, words) => {
+    const html = words.map(w => `<span>${w}</span>`).join("");
+    document.getElementById(id).innerHTML = html + html;
+  };
+  fill("mq1", ["Ruby on Rails", "Payment integrations", "Stripe", "Recharge", "Next.js", "NestJS", "Headless Shopify", "TypeScript", "AWS"]);
+  fill("mq2", ["Rails is my main stack", "−86% AWS bill", "4 payment providers", "B-Rar on the Microsoft Store", "PlayFlight is live", "LLM integrations", "Open to remote"]);
+
+  // split headline into characters (aria-label on h1 keeps it readable)
+  $(".split").forEach(el => {
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = [...el.textContent].map(c => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
+  });
+
+  if (reduce) {
+    document.body.classList.add("ready");
+    $(".count").forEach(c => c.textContent = c.dataset.to);
+    return;
+  }
+
+  // preloader counter, then split the curtain and drop the headline in
+  const n = document.querySelector("#loader .n");
+  let p = 0;
+  const tick = setInterval(() => {
+    p = Math.min(100, p + Math.ceil(Math.random() * 9));
+    n.textContent = p;
+    if (p === 100) { clearInterval(tick); setTimeout(start, 180); }
+  }, 28);
+
+  function start() {
+    document.body.classList.add("ready");
+    setTimeout(() => document.getElementById("loader").remove(), 1200);  // curtain is gone for good once open
+    $("h1 .ch").forEach((c, i) => c.animate(
+      [{ transform: "translateY(110%) rotateX(-80deg)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 700, delay: 350 + i * 35, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }));
+    $(".hero .tag, .hero .role, .hero .lede, .hero .actions").forEach((el, i) => el.animate(
+      [{ transform: "translateX(-40px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 650, delay: 700 + i * 120, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }));
+    typer();
+  }
+
+  // typewriter for the role line
+  function typer() {
+    const el = document.querySelector(".typed");
+    const words = ["React / Next.js", "Ruby on Rails", "NestJS", "payment integrations", "headless Shopify", "AWS cost cutter", "LLM integrations"];
+    let w = 0, i = words[0].length, del = true;
+    (function step() {
+      const word = words[w];
+      i += del ? -1 : 1;
+      el.textContent = word.slice(0, i) || " ";
+      let wait = del ? 35 : 70;
+      if (!del && i === word.length) { del = true; wait = 1600; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 250; }
+      setTimeout(step, wait);
+    })();
+  }
+
+  // scroll reveal + count-up
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    setTimeout(() => e.target.style.transitionDelay = "", 1200);  // keep hover/tilt snappy afterwards
+    $(".count", e.target).forEach(countUp);
+    io.unobserve(e.target);
+  }), { threshold: .12 });
+  $(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
+
+  function countUp(c) {
+    const to = parseFloat(c.dataset.to), dec = +(c.dataset.dec || 0), t0 = performance.now(), d = 1400;
+    (function f(t) {
+      const k = Math.min(1, (t - t0) / d), v = to * (1 - Math.pow(1 - k, 4));
+      c.textContent = v.toFixed(dec);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+
+  // scroll progress + timeline rail
+  const bar = document.getElementById("progress"), rail = document.getElementById("rail"), tl = document.querySelector(".tl");
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
+      const r = tl.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
+      rail.style.transform = `scaleY(${k})`;
+      ticking = false;
+    });
+  }, { passive: true });
+
+  if (!matchMedia("(hover: hover)").matches) return;
+
+  // square cursor that grows over anything clickable
+  const cur = document.getElementById("cursor");
+  let cx = 0, cy = 0, tx = 0, ty = 0;
+  addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; });
+  (function loop() {
+    cx += (tx - cx) * .22; cy += (ty - cy) * .22;
+    cur.style.transform = `translate(${cx - cur.offsetWidth / 2}px, ${cy - cur.offsetHeight / 2}px)`;
+    requestAnimationFrame(loop);
+  })();
+  $("a, button, .tilt").forEach(el => {
+    el.addEventListener("mouseenter", () => cur.classList.add("big"));
+    el.addEventListener("mouseleave", () => cur.classList.remove("big"));
+  });
+
+  // magnetic buttons
+  $(".mag").forEach(b => {
+    b.addEventListener("mousemove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+    });
+    b.addEventListener("mouseleave", () => b.style.transform = "");
+  });
+
+  // 3D tilt on cards
+  $(".tilt").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translate(-3px,-3px)`;
+    });
+    c.addEventListener("mouseleave", () => c.style.transform = "");
+  });
+})();
+</script>
+</body>
+</html>
