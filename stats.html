@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cover page stats</title>
+<style>
+  :root{--ink:#0b0b0b;--bg:#F8FAFC;--blue:#2563EB}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+  #login{min-height:100%;display:grid;place-items:center;padding:16px}
+  form{width:100%;max-width:340px;border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:20px}
+  h1{font-size:22px;margin:0 0 14px}
+  label{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+  input{width:100%;font:inherit;padding:9px 10px;border:2px solid var(--ink);background:#fff}
+  button{margin-top:16px;width:100%;font:inherit;font-weight:700;padding:10px;border:3px solid var(--ink);background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+  button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  #msg{min-height:20px;margin-top:10px;color:#b91c1c;font-size:14px}
+  #view{display:none;position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+  #bar{display:none;position:fixed;right:12px;bottom:12px;z-index:2;gap:8px}
+  #bar button{width:auto;margin:0;padding:6px 12px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="login">
+  <form id="f">
+    <h1>Cover page stats</h1>
+    <label for="u">Username</label><input id="u" autocomplete="username" value="ahmad" required>
+    <label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit">Show stats</button>
+    <div id="msg" role="alert"></div>
+  </form>
+</div>
+<iframe id="view" title="Stats dashboard" sandbox></iframe>
+<div id="bar"><button id="refresh" type="button">Refresh</button><button id="out" type="button">Log out</button></div>
+<script>
+  // The numbers live on the private stats server; this page only shows them after the password is given.
+  const API = "https://157-151-172-215.sslip.io/stats";
+  const $ = (id) => document.getElementById(id);
+  const store = { get: () => { try { return sessionStorage.getItem("stats-auth"); } catch (_) { return null; } },
+                  set: (v) => { try { v ? sessionStorage.setItem("stats-auth", v) : sessionStorage.removeItem("stats-auth"); } catch (_) {} } };
+
+  async function load(auth) {
+    $("msg").textContent = "Loading…";
+    let r;
+    try { r = await fetch(API, { headers: { Authorization: "Basic " + auth }, cache: "no-store" }); }
+    catch (_) { $("msg").textContent = "Can't reach the stats server."; return; }
+    if (r.status === 401) { store.set(null); $("msg").textContent = "Wrong username or password."; showLogin(); return; }
+    if (!r.ok) { $("msg").textContent = "Stats server error (" + r.status + ")."; return; }
+    store.set(auth);
+    $("view").srcdoc = await r.text();
+    $("login").style.display = "none"; $("view").style.display = "block"; $("bar").style.display = "flex";
+    $("msg").textContent = "";
+  }
+  function showLogin() {
+    $("view").style.display = "none"; $("bar").style.display = "none"; $("login").style.display = "grid";
+  }
+  $("f").addEventListener("submit", (e) => {
+    e.preventDefault();
+    load(btoa(unescape(encodeURIComponent($("u").value + ":" + $("p").value))));
+  });
+  $("refresh").onclick = () => load(store.get());
+  $("out").onclick = () => { store.set(null); $("p").value = ""; showLogin(); };
+  if (store.get()) load(store.get());
+</script>
+</body>
+</html>

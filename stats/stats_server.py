@@ -127,6 +127,27 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(204)
         self.end_headers()
 
+    # the GitHub Pages copy of the site shows this dashboard after asking for the password
+    ALLOWED_ORIGINS = ("https://ahmedanjum30.github.io",)
+
+    def cors(self):
+        origin = self.headers.get("Origin", "")
+        if origin in self.ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            return True
+        return False
+
+    def do_OPTIONS(self):
+        if urlparse(self.path).path != "/stats":
+            return self.send_error(404)
+        self.send_response(204)
+        if self.cors():
+            self.send_header("Access-Control-Allow-Methods", "GET")
+            self.send_header("Access-Control-Allow-Headers", "Authorization")
+            self.send_header("Access-Control-Max-Age", "600")
+        self.end_headers()
+
     # ---- dashboard + (local mode) static files -----------------------------------------------
     def do_GET(self):
         path = urlparse(self.path).path
@@ -160,7 +181,8 @@ class Handler(BaseHTTPRequestHandler):
     def dashboard(self):
         if not self.authorized():
             self.send_response(401)
-            self.send_header("WWW-Authenticate", 'Basic realm="stats"')
+            if not self.cors():  # no browser login pop-up for the GitHub page; it has its own form
+                self.send_header("WWW-Authenticate", 'Basic realm="stats"')
             self.end_headers()
             return
         con = self.server.con
@@ -276,6 +298,7 @@ table{{width:100%;border-collapse:collapse}} td{{border-top:1px solid #ddd;paddi
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        self.cors()
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
