@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="sh rv"><span class="num">01</span><h2>Impact</h2></div>
   <div class="stats">
     <div class="stat rv"><div class="v">$<span class="count" data-to="51">0</span>k<small class="unit">/yr</small></div><p>Saved on AWS</p><small>Bill cut 86%: ~$5,000 → ~$700 a month</small><div class="meter"><b style="--to:.86"></b></div></div>
-    <div class="stat rv"><div class="v"><span class="count" data-to="5">0</span></div><p>Products shipped solo</p><small>Including a live SaaS and an app on the Microsoft Store</small><div class="meter"><b style="--to:1"></b></div></div>
+    <div class="stat rv"><div class="v"><span class="count" data-to="5">0</span></div><p>Products shipped solo</p><small>Including a live SaaS and two apps on the Microsoft Store</small><div class="meter"><b style="--to:1"></b></div></div>
     <div class="stat rv"><div class="v"><span class="count" data-to="4">0</span></div><p>Platforms shipped to</p><small>Windows, macOS, Android, Linux</small><div class="meter"><b style="--to:1"></b></div></div>
     <div class="stat rv"><div class="v"><span class="count" data-to="4">0</span></div><p>Payment providers integrated</p><small>Stripe, Shopify, Recharge, Depositfix</small><div class="meter"><b style="--to:1"></b></div></div>
   </div>
@@ -374,6 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="top org"><h3>B-Downloader</h3><span class="kind">Rust · Windows &amp; macOS</span></div>
       <div class="shot"><img src="img/b-downloader.jpg" alt="B-Downloader window with downloads in progress over parallel connections" loading="lazy" decoding="async"></div>
       <div class="body">
+        <span class="badge">On the Microsoft Store</span>
         <p class="pitch">A fast download manager.</p>
         <ul>
           <li>Splits each file across parallel connections; pause and resume survive restarts.</li>
@@ -383,6 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </ul>
         <div class="links">
           <a class="btn mag" href="https://github.com/ahmedanjum30/B-Downloader" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn mag" href="https://apps.microsoft.com/detail/9NDM855XC7FC" target="_blank" rel="noopener">Microsoft Store</a>
           <a class="btn mag" href="https://ahmedanjum30.github.io/B-Downloader/" target="_blank" rel="noopener">Website</a>
         </div>
       </div>
@@ -575,7 +577,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     document.getElementById(id).innerHTML = html + html;
   };
   fill("mq1", ["Ruby on Rails", "Payment integrations", "Stripe", "Recharge", "Next.js", "NestJS", "Headless Shopify", "TypeScript", "AWS"]);
-  fill("mq2", ["Rails is my main stack", "−86% AWS bill", "4 payment providers", "B-Rar on the Microsoft Store", "PlayFlight is live", "LLM integrations", "Open to remote"]);
+  fill("mq2", ["Rails is my main stack", "−86% AWS bill", "4 payment providers", "B-Rar & B-Downloader on the Microsoft Store", "PlayFlight is live", "LLM integrations", "Open to remote"]);
 
   // split headline into characters (aria-label on h1 keeps it readable)
   $(".split").forEach(el => {
